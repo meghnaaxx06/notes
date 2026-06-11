@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Document</title>
+</head>
+
+<body>
+<div id="container">
+    <div id="form">
+        <form method="POST" >
+            {% csrf_token %}
+            <div id="head">
+            <h1>LOGIN</h1>
+            </div>
+            <label >username:</label>
+            <input type="text" placeholder="enter username" name="username"> <br><br><br>
+            <label >password:</label>
+            <input type="password" placeholder="enter password" name="passwd">
+            <br><br><br>
+            <div id="button">
+            <button>
+                submit
+            </button>
+            </div>
+        </form>
+         
+    </div>
+</div>
+</body>
+
+</html>

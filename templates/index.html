@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+<div id="container">
+    <div id="wlc">
+        <h2>hello {{user.username}}!</h2>
+        <h1>WELCOME TO NOTES</h1>
+
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <label>
+            notes title:
+        </label>
+            <input type="text" placeholder="enter title" name="title" value="{{a.title}}">
+            <br><br>
+        <label>
+            content:
+        </label>
+        <input type="text" placeholder="enter content" name="content" value="{{a.content}}">
+        <br><br>
+        <button>
+            save
+        </button>
+
+        
+    </form>
+    {% for i in data %}
+<div class="note">
+    <h3>{{i.title}}</h3>
+    <p>{{i.content}}</p>
+
+
+<button>
+    <a href="{%url 'delete' i.id %}">Delete</a>
+</button>
+<button>
+ <a href="{% url 'update' i.id %}">Update</a>
+ </button>
+ </div>
+{% endfor %}
+</div>
+</body>
+
+</html>
